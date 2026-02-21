@@ -1,0 +1,145 @@
+markt@Nimi:~/adder$ cat test/negate.snek
+make -B test/negate.run
+cat test/negate.s
+./test/negate.run
+(negate (add1 3))
+cargo run -- test/negate.snek test/negate.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/adder test/negate.snek test/negate.s`
+nasm -f elf64 test/negate.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/negate.run
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 3
+add rax, 1
+neg rax
+  ret
+-4
+markt@Nimi:~/adder$ cat test/zero.snek
+make -B test/zero.run
+cat test/zero.s
+./test/zero.run
+0
+cargo run -- test/zero.snek test/zero.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/adder test/zero.snek test/zero.s`
+nasm -f elf64 test/zero.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/zero.run
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 0
+  ret
+0
+markt@Nimi:~/adder$ cat test/negative_num.snek
+make -B test/negative_num.run
+cat test/negative_num.s
+./test/negative_num.run
+-12
+cargo run -- test/negative_num.snek test/negative_num.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/adder test/negative_num.snek test/negative_num.s`
+nasm -f elf64 test/negative_num.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/negative_num.run
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, -12
+  ret
+-12
+markt@Nimi:~/adder$ cat test/lots_of_ops.snek
+make -B test/lots_of_ops.run
+cat test/lots_of_ops.s
+./test/lots_of_ops.run
+(add1 (add1 (add1 (add1 (add1 0)))))
+cargo run -- test/lots_of_ops.snek test/lots_of_ops.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/adder test/lots_of_ops.snek test/lots_of_ops.s`
+nasm -f elf64 test/lots_of_ops.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/lots_of_ops.run
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 0
+add rax, 1
+add rax, 1
+add rax, 1
+add rax, 1
+add rax, 1
+  ret
+5
+markt@Nimi:~/adder$ cat test/negate_twice.snek
+make -B test/negate_twice.run
+cat test/negate_twice.s
+./test/negate_twice.run
+(negate (negate 42))
+cargo run -- test/negate_twice.snek test/negate_twice.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/adder test/negate_twice.snek test/negate_twice.s`
+nasm -f elf64 test/negate_twice.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/negate_twice.run
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 42
+neg rax
+neg rax
+  ret
+42
+markt@Nimi:~/adder$ cat test/mix.snek
+make -B test/mix.run
+cat test/mix.s
+./test/mix.run
+(sub1 (negate (add1 (sub1 7))))
+cargo run -- test/mix.snek test/mix.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/adder test/mix.snek test/mix.s`
+nasm -f elf64 test/mix.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/mix.run
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 7
+sub rax, 1
+add rax, 1
+neg rax
+sub rax, 1
+  ret
+-8
+markt@Nimi:~/adder$ cat test/deep_nesting.snek
+make -B test/deep_nesting.run
+cat test/deep_nesting.s
+./test/deep_nesting.run
+(add1 (sub1 (negate (add1 (sub1 (negate 10))))))
+cargo run -- test/deep_nesting.snek test/deep_nesting.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/adder test/deep_nesting.snek test/deep_nesting.s`
+nasm -f elf64 test/deep_nesting.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/deep_nesting.run
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 10
+neg rax
+sub rax, 1
+add rax, 1
+neg rax
+sub rax, 1
+add rax, 1
+  ret
+10
