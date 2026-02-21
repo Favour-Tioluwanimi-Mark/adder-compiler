@@ -2,4 +2,5 @@
 **/*.run
 runtime/*.o
 runtime/*.a
+test/*.s
 .DS_Store/target
